@@ -1,82 +1,41 @@
-import logo from "./logo.svg";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
-import { useEffect, useLayoutEffect } from "react";
 import InterviewDivExchange from "./interview-div-exchange";
 import JsPractise from "./js-practise";
 import JsQuestions from "./js-questions";
 
-
-
 function App() {
-  // function test() {
-  //   var a = 10;
-
-  //   let q = 5;
-  //   if (1 < 10) {
-  //     var e = 20;
-  //     var e = 50;
-  //     console.log("🚀 ~ test ~ e:", e);
-
-  //     let b = 40;
-  //     console.log("🚀 ~ test ~ b:", b);
-  //   }
-  // }
-  // test();
-
-//   function outer() {
-//   let count = 0;
-
-//   function inner() {
-//     count++;
-//     console.log(count);
-//   }
-
-//   return inner;
-// }
-
-// Online Javascript Editor for free
-// Write, Edit and Run your Javascript code using JS Online Compiler
-// const a =[6,1,2,3,5,6,2,1,5]
-
-// const unique =[]
-
-// a.map((item,i)=>{
-//     if(!unique.includes(item)){
-//         unique.push(item)
-//     }
-// })
-// console.log(unique)
-
-
-
-
-// const closureExample = outer();
-// closureExample();
-// closureExample();
-// closureExample();
-
   return (
-    // <div className="App">
-    //   <header className="App-header">
-    //     <img src={logo} className="App-logo" alt="logo" />
-    //     <p>
-    //       dd <code>src/App.js</code> and save to reload.
-    //     </p>
-    //     <a
-    //       className="App-link"
-    //       href="https://reactjs.org"
-    //       target="_blank"
-    //       rel="noopener noreferrer"
-    //     >
-    //       Learn React
-    //     </a>
-    //   </header>
-    // </div>
-    <>
-    {/* <InterviewDivExchange /> */}
-    {/* <JsPractise/> */}
-    <JsQuestions/>
-    </>
+    <Router>
+      <div className="App">
+        <nav className="sidebar">
+          <ul className="nav-list">
+            <li className="nav-item">
+              <Link to="/" className="nav-link">Home</Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/interview-div-exchange" className="nav-link">Interview Div Exchange</Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/js-practise" className="nav-link">JS Practise</Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/js-questions" className="nav-link">JS Questions</Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="content">
+          <Routes>
+            <Route path="/" element={<h1>Welcome to the Study App</h1>} />
+            <Route path="/interview-div-exchange" element={<InterviewDivExchange />} />
+            <Route path="/js-practise" element={<JsPractise />} />
+            <Route path="/js-questions" element={<JsQuestions />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
   );
 }
 
