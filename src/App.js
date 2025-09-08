@@ -9,6 +9,7 @@ import LoginCheck from "./programs/LoginCheck";
 import ValidationCheck from "./programs/validationCheck";
 import IndexRemove from "./programs/index-remove";
 import TodoApp from "./programs/TodoApp";
+import SearchProduct from "./programs/SearchProduct";
 
 function App() {
   return (
@@ -61,6 +62,11 @@ function App() {
                 Todo App
               </Link>
             </li>
+            <li className="nav-item">
+              <Link to="/search-product" className="nav-link">
+               Search Product
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -78,6 +84,7 @@ function App() {
             <Route path="/validation-check" element={<ValidationCheck />} />
             <Route path="/index-remove" element={<IndexRemove />} />
             <Route path="/todo-app" element={<TodoApp />} />
+            <Route path="/search-product" element={<SearchProduct />} />
           </Routes>
         </div>
       </div>
