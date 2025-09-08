@@ -10,10 +10,11 @@ const SearchProduct = () => {
     "jjjbj",
   ]);
   const [search, setSearch] = useState("");
-  const filteredProduct = product.filter((item) =>
-    search ? item.toLowerCase().includes(search.toLowerCase()) : item
-  );
-  console.log("🚀 ~ SearchProduct ~ filteredProduct:", filteredProduct);
+
+  const filteredProduct = product.filter(item=>(
+    item.toLowerCase().includes(search.toLowerCase())
+  ))
+
   return (
     <>
       <div>SearchProduct</div>
