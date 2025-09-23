@@ -23,31 +23,35 @@ const JsPractise = () => {
 
   /* reduce => its a an array method that is used to reduce an array to a single value the element can be number string object etc */
 
-//   The reduce() method starts with an accumulator (either the initialValue or the first array element).
-// It then iterates through each element of the array (or starting from the second element if no initialValue is provided).
-// For each element, it calls the callback function, passing the accumulator, currentValue, currentIndex, and the original array.
-// The return value of the callback function becomes the new accumulator for the next iteration.
-// After processing all elements, reduce() returns the final accumulator value.
+  // arr.reduce(callback(accumulator, currentValue, currentIndex, array), initialValue)
 
+  //   The reduce() method starts with an accumulator (either the initialValue or the first array element).
+  // It then iterates through each element of the array (or starting from the second element if no initialValue is provided).
+  // For each element, it calls the callback function, passing the accumulator, currentValue, currentIndex, and the original array.
+  // The return value of the callback function becomes the new accumulator for the next iteration.
+  // After processing all elements, reduce() returns the final accumulator value.
 
   // pop(): This method removes the last element from an array and returns that removed element
   // shift(): This method removes the first element from an array and returns that removed element
   // unshift(): This method adds one or more elements to the beginning of an array and returns the new length of the array
 
   const d = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const sum = d.reduce((acc, cur) => acc + cur, 0);
-  //  console.log("🚀 ~ JsPractise ~ sum:", sum)
+  const sum = d.reduce((acc, cur) => acc + cur);
+  console.log("🚀 ~ JsPractise ~ sum:", sum);
   /*end */
 
   /* foreach */
   const e = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  // e.forEach((num) => console.log(num * 2));
+  e.forEach((num) => console.log(num * 2));
 
   /*end */
 
   /* some */
   const f = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  console.log(f.some((item) => item % 2 === 0));
+  console.log(
+    "som",
+    f.some((item) => item % 2 === 0)
+  );
   /*end */
 
   /* every */
@@ -296,20 +300,22 @@ const JsPractise = () => {
 
   const i = [1, 2, 3, 4, 5];
   console.log(i.includes(1));
+  i.sort((a, b) => b - a);
+  console.log("🚀 ~ JsPractise ~ i:", i);
 
   /*flat*/
   const arr1 = [1, [2, [3, 4]], 5];
-  console.log(arr1.flat());
+  // console.log('arr1',arr1.flat());
 
-  /*slice is used to extract an portion of an array and will create another array*/
+  /*slice is used to extract an portion of an array and will create another array and it will not include the last index ==> start to end-1 */
   const arr2 = [1, 2, 3, 4, 5];
   const gg = arr2.slice(0, 3);
-  // console.log("🚀 ~ JsPractise ~ gg:", gg)
+  // console.log("🚀 ~ JsPractise ~  gg:", gg) ==> [1, 2, 3];
 
   /*splice is used to adding removing or replacing the elements of the array, its directly modifies the original array */
   const arr = [1, 2, 3, 4, 5];
   arr.splice(1, 2, 99);
-  // console.log("🚀 ~ JsPractise ~ arr:", arr)
+  console.log("🚀 ~ JsPractise splice ~ arr:", arr); // [1, 99, 4, 5] removed the items from 1 to 2 and inserted the 99 after the 1st index
 
   /*concat*/
 
@@ -319,14 +325,17 @@ const JsPractise = () => {
 
   /*join */
   const arr3 = [1, 2, 3, 4, 5];
-  console.log("🚀 ~ JsPractise ~ arr3:", arr3.join("+"));
+  console.log("🚀 ~ JsPractise ~ arr3:", arr3.join(""));
 
   /*reverse */
   const arr4 = [1, 2, 3, 4, 5];
-  console.log("find positon", arr4.at(-5)); // 1 and (-1)=> 5
+  console.log("find positon", arr4.at(-5)); // 1 and (-1)=> 5  [0,1,2,3,4] ALSO [-5,-4,-3,-2,-1]
   console.log("🚀 ~ JsPractise ~ arr4:", arr4.reverse());
 
+  // from ==>  FOR STRING  to convert to an itratable like array
   console.log("create array from itrable", Array.from("hlooowww"));
+
+  // of ==> FOR VALUES  to convert to an itratable like array
 
   console.log("create array from values", Array.of(5, 6, 7));
 
@@ -336,8 +345,12 @@ const JsPractise = () => {
   for (let [index, value] of array.entries()) {
     // console.log("index:", index,'=>' ,"Value",value)
   }
-
-  // create new array and will certain values
+  // or
+  const array21 = [12, 23, 34, 4, 5, 5];
+  for (let i = 0; i < array21.length; i++) {
+    // console.log("index:", i, "value:", array21[i]);
+  }
+  // create new array and fill certain values
 
   const arr5 = new Array(5).fill("Favas");
   // console.log("🚀 ~ JsPractise ~ arr5:", arr5)
@@ -360,21 +373,55 @@ const JsPractise = () => {
 
   // unshift => using to insert element or elements at first position of the array
   const ar2 = [1, 2, 3, 4, 9];
-  // ar2.unshift(20,30);
-  // console.log("🚀 ~ JsPractise ~ new1:", ar2);
+  ar2.unshift(20, 30);
+  console.log("🚀 ~ JsPractise ~ new1:", ar2); // [20, 30, 1, 2, 3, 4, 9]
   const fnn = (arr, pos) => {
     for (let i = 0; i < pos; i++) {
-      const lastele = ar2.pop();
-      ar2.unshift(lastele);
+      const lastele = arr.pop();
+      arr.unshift(lastele);
     }
-    return ar2;
+    return arr;
   };
   fnn(ar2, 2);
-  // console.log("🚀 ~ JsPractise ~ ar2:", ar2)
+  // console.log("🚀 ~ JsPractise ~ ar2:", ar2) //[4, 9, 1, 2, 3]
+
+  const addd = [6, 1, 2, 3, 5, 6, 2, 1, 5, [1, 2, [1, 2, 3]]];
+  const normal = addd.flat(Infinity);
+  // console.log("🚀 ~ JsPractise ~ normal:", normal)
+  let temp = "";
+  for (let i = 0; i < normal.length; i++) {
+    temp = temp + normal[i];
+  }
+  // console.log("🚀 ~ JsPractise ~ temp:", temp)
+
+  // or  simply
+  // console.log("🚀 ~ JsPractise ~ temp:", normal.join(""))
+
+  const ggs = [1, 2, 3, 4, 5];
+
+  console.log("🚀 ~ JsPractise ~ ggs:", ggs.toString()); // 1,2,3,4,5
+  console.log("🚀 ~ JsPractise ~ ggs:", ggs.join("").toString()); // 12345
+  console.log("🚀 ~ JsPractise ~ ggs:", ggs.indexOf(1));
+  console.log("🚀 ~ JsPractise ~ ggs:", ggs.at(-1));
+  const rf = ggs.splice(ggs.length, 0, 6);
+  const rff = ggs.slice(4, ggs.length);
+  // console.log("🚀 ~ JsPractise ~ ggs:", ggs) => [] Bcz only return deleted values here we are just adding the 6 at ggs.legth
+  // console.log("🚀 ~ JsPractise ~ rf:", rf)   => [1,2,3,4,5,6]
+  // console.log("🚀 ~ JsPractise ~ rf:", rff)
+
+  const vv = [4];
+  const vvv = "4d";
+  let vvvv = vv.concat(vvv);
+  console.log("🚀 ~ JsPractise ~ vvvv:", vvvv);
+
+  function greet(name, callback) {
+    console.log("Hi " + name);
+    callback();
+  }
+
+  greet("Ali", () => console.log("Welcome!"));
 
   return <div>JsPractise</div>;
 };
-
-
 
 export default JsPractise;

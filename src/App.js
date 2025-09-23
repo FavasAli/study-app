@@ -10,6 +10,11 @@ import ValidationCheck from "./programs/validationCheck";
 import IndexRemove from "./programs/index-remove";
 import TodoApp from "./programs/TodoApp";
 import SearchProduct from "./programs/SearchProduct";
+import FetchData from "./programs/FetchData";
+import StateProblem from "./programs/StateProblem";
+import JsComplex from "./js/JsComplex";
+import JsString from "./js/JsString";
+import Debounce from "./js/Debounce";
 
 function App() {
   return (
@@ -67,6 +72,26 @@ function App() {
                Search Product
               </Link>
             </li>
+            <li className="nav-item">
+              <Link to="/fetch-data" className="nav-link">
+              Fetch Data
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/state-problem" className="nav-link">
+              State Problem
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/js-complex" className="nav-link">
+              Js Complex
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/js-string" className="nav-link">
+              Js String
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -85,6 +110,11 @@ function App() {
             <Route path="/index-remove" element={<IndexRemove />} />
             <Route path="/todo-app" element={<TodoApp />} />
             <Route path="/search-product" element={<SearchProduct />} />
+            <Route path="/fetch-data" element={<FetchData />} />
+            <Route path="/state-problem" element={<StateProblem />} />
+            <Route path="/js-complex" element={<JsComplex />} />
+            <Route path="/js-string" element={<JsString />} />
+            <Route path="/debounce" element={<Debounce />} />
           </Routes>
         </div>
       </div>
