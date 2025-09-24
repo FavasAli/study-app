@@ -108,9 +108,11 @@ const JsComplex = () => {
       <br />
       <br />
       <div style={{display:'flex',justifyContent:"space-around"}}>
-        <button onClick={() => navigate("/debounce")}>debounce</button>
-        <button onClick={() => navigate("/debounce")}>debounce</button>
-        <button onClick={() => navigate("/debounce")}>debounce</button>
+        <button onClick={() => navigate("/debounce")}>Debounce</button>
+        <button onClick={() => navigate("/toggle")}>Toggle</button>
+        <button onClick={() => navigate("/accordian")}>accordian</button>
+        <button onClick={() => navigate("/timer")}>Timer</button>
+        <button onClick={() => navigate("/pagination")}>Pagination</button>
       </div>
     </>
   );

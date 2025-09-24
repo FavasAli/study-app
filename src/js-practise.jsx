@@ -421,6 +421,35 @@ const JsPractise = () => {
 
   greet("Ali", () => console.log("Welcome!"));
 
+
+    const data = [
+      "Apple",
+      "Banana",
+      "Cherry",
+      "Date",
+      "Elderberry",
+      "Fig",
+      "Grape",
+      "Honeydew",
+      "Kiwi",
+      "Lemon",
+    ];
+  
+    const consoleData = (dd) => {
+      //   console.log("🚀 ~ consoleData ~ dd:", dd)
+    };
+    data.forEach(consoleData);
+
+  
+    function multiplier(factor) {
+      return function (number) {
+        return number * factor;
+      };
+    }
+  
+    const double = multiplier(2);
+    console.log(double(5)); // Output: 10
+
   return <div>JsPractise</div>;
 };
 

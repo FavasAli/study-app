@@ -15,6 +15,10 @@ import StateProblem from "./programs/StateProblem";
 import JsComplex from "./js/JsComplex";
 import JsString from "./js/JsString";
 import Debounce from "./js/Debounce";
+import ToggleTheme from "./js/ToggleTheme";
+import AccordionMain from "./js/AccordionMain";
+import Timer from "./js/Timer";
+import Pagination from "./js/Pagination";
 
 function App() {
   return (
@@ -115,6 +119,10 @@ function App() {
             <Route path="/js-complex" element={<JsComplex />} />
             <Route path="/js-string" element={<JsString />} />
             <Route path="/debounce" element={<Debounce />} />
+            <Route path="/toggle" element={<ToggleTheme />} />
+            <Route path="/accordian" element={<AccordionMain />} />
+            <Route path="/timer" element={<Timer />} />
+            <Route path="/pagination" element={<Pagination />} />
           </Routes>
         </div>
       </div>
