@@ -5,21 +5,17 @@ const TodoApp = () => {
   console.log("🚀 ~ TodoApp ~ tasks:", tasks)
   const [newTask, setNewTask] = useState("");
 
-  const addTodo = () => {
-    if (newTask.trim() === "") return;
-    setTasks([...tasks, { task: newTask, completed: false }]);
-    setNewTask("");
-  };
-  const remvoeTodo = (index) => {
-    setTasks(tasks.filter((_, ind) => ind !== index));
-  };
-  const completetask = (index) => {
-    setTasks(
-      tasks.map((task, ind) =>
-        ind === index ? { ...task, completed: !task.completed } : task
-      )
-    );
-  };
+const addTodo =()=>{
+  setTasks([...tasks,{task:newTask,completed:false}])
+  setNewTask("")
+}
+
+const remvoeTodo=(ind)=>{
+  setTasks(tasks.filter((__,index)=>ind !==index))
+}
+const completetask =(ind)=>{
+  setTasks(tasks.map((item,index)=>ind === index?{...item,completed:!item.completed}:item))
+}
   const keydown = (e) => {
     if (e.key === "Enter") {
       addTodo();

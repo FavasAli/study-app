@@ -450,6 +450,12 @@ const JsPractise = () => {
     const double = multiplier(2);
     console.log(double(5)); // Output: 10
 
+      const addd1 = [6, 1, 2, 3, 5, 6, 2, 1, 5, [1, 2, [1, 2, 3]]];
+      const ff = addd1.flat(Infinity)
+      console.log("🚀 ~ JsPractise ~ ff:", ff)
+      const unn = [...new Set(ff)]
+      console.log("🚀 ~ JsPractise ~ unn:", unn)
+
   return <div>JsPractise</div>;
 };
 

@@ -84,7 +84,6 @@ const JsComplex = () => {
     console.log(foo); // ?
   }
   // hoistMe();
-
   return (
     <>
       <div className="main">
@@ -113,6 +112,7 @@ const JsComplex = () => {
         <button onClick={() => navigate("/accordian")}>accordian</button>
         <button onClick={() => navigate("/timer")}>Timer</button>
         <button onClick={() => navigate("/pagination")}>Pagination</button>
+        <button onClick={() => navigate("/child-parent-connection")}>Child Parent</button>
       </div>
     </>
   );

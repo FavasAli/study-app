@@ -11,14 +11,20 @@ const SearchProduct = () => {
   ]);
   const [search, setSearch] = useState("");
 
-  const filteredProduct = product.filter(item=>(
+  const filteredProduct = product.filter((item) =>
     item.toLowerCase().includes(search.toLowerCase())
-  ))
-
+  );
   return (
     <>
       <div>SearchProduct</div>
-      <div style={{ display: "flex", flexDirection: "column" ,width:'200px',margin:'auto'}}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          width: "200px",
+          margin: "auto",
+        }}
+      >
         <input
           type="text"
           value={search}

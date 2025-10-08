@@ -19,6 +19,7 @@ import ToggleTheme from "./js/ToggleTheme";
 import AccordionMain from "./js/AccordionMain";
 import Timer from "./js/Timer";
 import Pagination from "./js/Pagination";
+import ChildParentConnection from "./js/ChildParentConnection";
 
 function App() {
   return (
@@ -123,6 +124,7 @@ function App() {
             <Route path="/accordian" element={<AccordionMain />} />
             <Route path="/timer" element={<Timer />} />
             <Route path="/pagination" element={<Pagination />} />
+            <Route path="/child-parent-connection" element={<ChildParentConnection />} />
           </Routes>
         </div>
       </div>

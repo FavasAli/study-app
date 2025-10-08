@@ -333,7 +333,23 @@ const JsQuestions = () => {
   const numbers = [1, 2, 3, 4];
 
 const sum2 = numbers.reduce((acc, curr) => acc + curr, 0);
-console.log("🚀 ~ JsQuestions ~ sum2:", sum2)
+// console.log("🚀 ~ JsQuestions ~ sum2:", sum2)
+
+const arry1 = [
+  { id: 1, value: 'a' },
+  { id: 2, value: 'b' },
+  { id: 3, value: 'c' },
+  { id: 4, value: 'd' }
+];
+
+const arr2 = [
+  { id: 3, value: 'x' },
+  { id: 4, value: 'y' },
+  { id: 5, value: 'z' }
+];
+
+const uniq1 = arry1.filter(item=> !arr2.some(a=>a.id === item.id))
+console.log("🚀 ~ JsQuestions ~ uniq1:", uniq1)
 
   return <div>JsQuestions</div>;
 };
